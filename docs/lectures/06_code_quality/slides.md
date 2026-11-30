@@ -42,5 +42,24 @@ Let's demo this using the `sequence` package
   parameters and return values.
 - Use Ruff to format and lint your code. Before submitting, run `ruff format --check`
   and `ruff check` from the repository root.
-- (*) Use `ty` to type-check your package.
-- Implement a set of local checks to run before raising or updating every pull request.
+- Use `ty` to type-check your package.
+- Implement a (test, format, lint, type-check) routine to run before every pull request. Describe this routine in your documentation.
+
+## AI Coding Agents
+
+Beyond generating code, AI coding agents can:
+
+- Navigate and understand a codebase.
+- Modify multiple files.
+- Execute commands and inspect their output.
+- Write and run tests.
+- Iterate on their own implementations.
+
+How does this change the role of the software developer?
+
+## AI in Research Software: resources
+
+- [Institute for Research Software](https://www.software.ac.uk/)
+  - series of talks on [Good practice in RS development in the age of AI](https://www.eventbrite.co.uk/cc/good-practice-in-rs-development-in-the-age-of-ai-4885776/?_gl=1*1c5gk9g*_up*MQ..*_ga*MTYyOTMxMzg5NS4xNzk2MDMzMDY1*_ga_TQVES5V6SH*czE3OTYwMzMwNjUkbzEkZzEkdDE3OTYwMzMwNjUkajYwJGwwJGgwJGR5eVlvS2laM3QyUFZYNVJJRU1JM21rV1piaWVKdE8tRVdB)
+  - today (30 Nov) at 16:00 CET: [Specifying, Verifying & Scaling Evaluation of AI-Assisted Research Software](https://www.eventbrite.co.uk/e/specifying-verifying-scaling-evaluation-of-ai-assisted-research-software-tickets-2003818411811)
+- [Avoiding AI Brain Rot, Miles Cranmer](https://x.com/MilesCranmer/status/2111105654211608847)

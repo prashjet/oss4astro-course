@@ -15,7 +15,7 @@ Let's start `sequence` from the last commit after last lecture:
 ```bash
 git clone https://github.com/prashjet/sequence.git
 cd sequence
-git switch -c lecture-06-code-quality fdbe0ac
+git switch -c lecture-06-code-quality c9de008
 uv sync --locked
 ```
 
@@ -98,7 +98,7 @@ uv run ruff check
 
 The linter picks out
 - an unused import (`import math`)
-- grouped imports (`import math`)
+- grouped imports (`from hypothesis import given, strategies as st`)
 
 These imports are valid Python, but Ruff flags them to keep import blocks consistent and
 easy to scan. Other lint rules catch likely bugs, such as references to undefined names.
@@ -124,7 +124,7 @@ Ruff's default formatting and linting rules are probably fine. If for any reason
 need to alter these there are several options for
 [configuring Ruff](https://docs.astral.sh/ruff/configuration/).
 
-## 2. Type hints and type checking
+## 3. Type hints and type checking
 
 **Statically typed** languages, the compiler checks types before the program runs. 
 In C, for example, this means that a typical variable declaration must include its 
@@ -271,10 +271,7 @@ is empty, it should returns `None`. The return annotation will describe both pos
 Add the following example to `src/sequence/analysis.py` 
 
 ```python
-from collections.abc import Sequence
-
-
-def last_term(terms: Sequence[int]) -> int | None:
+def last_term(terms: list[int]) -> int | None:
     return terms[-1] if terms else None
 ```
 
@@ -307,9 +304,9 @@ A non-exhaustive list of useful types you may need:
 | `Any` | Any value, with most static checks on its use skipped |
 | `Self` | The type of the current class |
 | **`from collections.abc`** | |
+| `Callable[[int], list[int]]` | A callable that takes an integer and returns a list of integers |
 | `Iterable[int]` | Something you can iterate over to get integers |
 | `Sequence[int]` | A sequence of integers with a length and indexed access |
-| `Callable[[int], list[int]]` | A callable that takes an integer and returns a list of integers |
 
 ### Update docstrings for annotated code
 
@@ -362,35 +359,60 @@ signature line length in `docs/conf.py`
 maximum_signature_line_length = 80
 ```
 
-## 3. AI Coding Agent
-
-A brief demo using Codex. To start working with Codex on this project, my first
-prompt would be
-
-```text
-Look over this project and add and AGENTS.md file. Note that we're using uv for
-project management - all tests, docs, formatting, linting should be run via uv 
-```
-
-Now let's use it to add our missing docstrings and type hints.
 
 ## 4. Putting it altogether
 
-We now have a number of checks you should run before opening/updating
-each pull request: 1. format your code 2. run the linter, 3. run the type checker, 
-4. run the full test suite 5. build the documentation.
+We now have a set of tools you can run regularly while developing your software:
+1. format your code,
+2. run the linter,
+3. run the type checker,
+4. run the test suite,
+5. build the documentation.
+
+Run these routine before opening or modifying a pull request (PR). We can bundle these commands into a script (e.g. `scripts/pre_pr_check.sh`) containing our local pre-PR checks:
 
 ```bash
+#!/usr/bin/env bash
+set -e
+
 uv run ruff format
-uv run ruff check
+uv run ruff check --fix
 uv run ty check src
 uv run pytest --doctest-modules src/sequence tests
 uv run sphinx-build -b html docs docs/_build/html
 ```
 
-You can bundle these command into a script (e.g. `scripts/check.sh`) which 
-you run before each PR. If you're using an AI coding agent to raise pull 
-requests, you can add this to your AGENTS.md as a sequence of pre pull request checks.
+Run `chmod +x scripts/pre_pr_check.sh` to make this script executable, then run
+it with `./scripts/pre_pr_check.sh`.
 
-In the next lecture, we’ll automate these checks on the remote repository with
-continuous integration.
+This script is part of the project's development workflow: everyone contributing
+to the project should follow this procedure. Let's commit this script to the 
+repo and update the project documentation to explain the pre-PR routine:
+
+```md
+### Pre-PR checks
+
+Before opening or updating a pull request, run the following script
+from the root of the repository:
+
+`./scripts/pre_pr_check.sh`
+
+This script 1. formats the code, 2. runs the linter and applies automatic fixes, 3. runs the type checker, 4. runs the test suite, including doctests, and 5. builds the documentation.
+
+Before submitting your pull request, ensure that all checks pass, and review and commit any changes made by the script.
+```
+
+These tests are all still run locally. Next lecture, we’ll automate these checks on the remote repository with *continuous integration*.
+
+## 5. AI Coding Agents
+
+To start working with Codex on this project, my first prompt would be
+
+```text
+Look over this project and add an AGENTS.md file. Note that we're using uv for
+project management - all tests, docs, formatting, linting should be run via uv.
+
+Before raising or modifying any pull request run the pre-PR checks in `./scripts/pre_pr_check.sh`
+```
+
+Now let's use it to add our missing docstrings and type hints.

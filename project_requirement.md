@@ -95,5 +95,5 @@ your documentation, without needing you to explain missing steps.
   parameters and return values.
 - Use Ruff to format and lint your code. Before submitting, run `ruff format --check`
   and `ruff check` from the repository root.
-- (*) Use `ty` to type-check your package.
-- Implement a set of local checks to run before raising or updating every pull request.
+- Use `ty` to type-check your package.
+- Implement a (test, format, lint, type-check) routine to run before every pull request. Describe this routine in your documentation.
