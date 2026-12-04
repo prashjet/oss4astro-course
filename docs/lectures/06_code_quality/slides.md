@@ -36,6 +36,16 @@ Let's demo this using the `sequence` package
 [Walkthrough](walkthrough.md)
 ```
 
+## The Python type-checking game
+
+How well can you reason about Python's type system?
+
+Put your knowledge to the test with an interactive typing
+game from Charlie Marsh, the founder of Astral (the team
+behind `uv`, `ruff` and `ty`).
+
+[Play the typing game](https://shark.fish/typing-game/)
+
 ## Project Requirements
 
 - Add type hints to function and method signatures throughout your codebase. Annotate
