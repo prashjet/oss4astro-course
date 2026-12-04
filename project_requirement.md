@@ -97,3 +97,12 @@ your documentation, without needing you to explain missing steps.
   and `ruff check` from the repository root.
 - Use `ty` to type-check your package.
 - Implement a (test, format, lint, type-check) routine to run before every pull request. Describe this routine in your documentation.
+
+## Continuous Integration
+
+- a CI workflow which runs automatically on pull requests including:
+  - automated checks for formatting, linting and typing,
+  - automated execution of your tests,
+  - automated checks that your documentation builds successfully,
+- tests running on multiple supported Python versions and/or operating systems,
+- a protected `main` branch, requiring successful CI checks before merging pull requests

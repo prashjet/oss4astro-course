@@ -20,7 +20,7 @@ students in astronomy to develop open source software packages for research.
 | 16/11 | Documentation | [link](https://prashjet.github.io/oss4astro-course/present/lectures/04_documentation/slides.html) | [link](https://prashjet.github.io/oss4astro-course/lectures/04_documentation/walkthrough.html) |
 | 23/11 | Testing | [link](https://prashjet.github.io/oss4astro-course/present/lectures/05_testing/slides.html) | [link](https://prashjet.github.io/oss4astro-course/lectures/05_testing/walkthrough.html) |
 | 30/11 | Code quality: linting, formatting, and type hints | [link](https://prashjet.github.io/oss4astro-course/present/lectures/06_code_quality/slides.html) | [link](https://prashjet.github.io/oss4astro-course/lectures/06_code_quality/walkthrough.html) |
-| 07/12 | Continuous integration | ... | ... |
+| 07/12 | Continuous integration | [link](https://prashjet.github.io/oss4astro-course/present/lectures/07_continuous_integration/slides.html) | [link](https://prashjet.github.io/oss4astro-course/lectures/07_continuous_integration/walkthrough.html) |
 | 14/12 | Packaging: project structure and namespacing | ... | ... |
 | 04/01 | Publishing and citing a release | ... | ... |
 | 11/01 | Community building: contribution guidelines, codes of conduct, and welcoming new contributors | ... | ... |
