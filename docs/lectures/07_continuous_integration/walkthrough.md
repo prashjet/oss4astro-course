@@ -5,32 +5,32 @@ orphan: true
 # Walkthrough: Continuous integration
 
 This walkthrough follows the live demo using
-[sequence](https://github.com/prashjet/sequence) at commit `f558d8b`, the result of
-the code quality lecture. Run shell commands from the repository root.
+[sequence](https://github.com/prashjet/sequence).
 
-The commands, filenames and PRs below are for the demo. To follow along, use a
-repository you control with that starting commit on its default branch, `main`.
-For your own course project, adapt the paths, tools and Python versions to your
-package. The project requirements ask you to use PRs for changes, document your
-pre-PR routine and publish your documentation. You can use equivalent tools.
+Run the commands from the repository root. For your own course project, adapt
+the paths, tools and Python versions to your package.
 
 ## 1. Set up
 
-In the demo checkout, `origin` is the repository where we'll open the PRs. If
-you've just cloned your practice repository, start after the `cd` step.
+Let's start `sequence` where we left off after the code quality lecture,
+at commit `f558d8b`.
 
 ```bash
 git clone https://github.com/prashjet/sequence.git
 cd sequence
-git switch main
-git pull --ff-only origin main
-git switch -c ci
+git switch -c ci f558d8b
 uv sync --locked
-uv run --locked pytest --doctest-modules src/sequence tests
 ```
 
-The example assumes `origin/main` is at the lecture starting point. If upstream
-has moved on, use a practice copy initialized at `f558d8b` so the examples match.
+If you already have a checkout, run `git fetch origin` and start at `git switch`.
+To follow along with the PR demo, clone a practice repository you control with
+`main` at `f558d8b`.
+
+Run the existing tests and doctests before adding the workflow.
+
+```bash
+uv run --locked pytest --doctest-modules src/sequence tests
+```
 
 ## 2. Our first GitHub Actions workflow
 
@@ -117,9 +117,11 @@ constraint. Pytest collects the tests in `tests` and the docstring examples in
 the package.
 
 Tags such as `@v7` can move when the maintainer publishes a compatible
-update. A release tag such as `@v10.4.2` names a specific release. Pin an
-action to its full commit SHA when you want an immutable reference. The version after `@` selects the action,
-and the lockfile controls the package dependencies. [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Astral's GitHub Actions guide](https://docs.astral.sh/uv/guides/integration/github/) · [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
+update. A release tag such as `@v10.4.2` names a specific release.
+The version after `@` selects the action,
+and the lockfile controls the package dependencies.
+
+[GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [Astral's GitHub Actions guide](https://docs.astral.sh/uv/guides/integration/github/) · [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
 
 ```bash
 git add .github/workflows/ci.yml
@@ -136,8 +138,6 @@ Last lecture we put five commands in `scripts/pre_pr_check.sh`. Keep that
 script for local development. In CI, use `ruff format --check` and `ruff check`
 so the runner reports formatting and lint errors without editing the code.
 Use the same type-check, test and documentation paths as the local script.
-The demo Sphinx build reports an existing warning about the missing
-`_static` directory and still produces the site.
 
 ```yaml
 name: CI
@@ -178,17 +178,16 @@ In the demo package's `README.md`, add this paragraph to **Development →
 Pre-PR checks**, after the existing explanation of the local script:
 
 ```md
-GitHub Actions runs formatting, linting, type checks, tests (including
-doctests), and the Sphinx build on pull requests to `main`. See the pull
-request's Checks tab for results and logs.
+GitHub Actions runs formatting, linting, type checks, tests, and the Sphinx build on pull requests to `main`.
 ```
+
+This time, before pushing the updated workflow and README, let's run our local pre-PR routine defined last lecture.
 
 ```bash
 ./scripts/pre_pr_check.sh
-git status --short
 ```
 
-Review any changes reported by `git status` before committing.
+Once the checks pass and you've reviewed any changes, commit the workflow and README.
 
 ```bash
 git add .github/workflows/ci.yml README.md
@@ -201,11 +200,10 @@ On the PR, wait for all five steps to pass.
 ## 5. Investigating a failing workflow
 
 In `src/sequence/__init__.py`, inside `fibonacci`, change the starting values
-from `a, b = 0, 1` to `a, b = 0, 2`. Both values are still integers and the
-line follows the formatting and lint rules. Which test should catch it?
+from `a, b = 0, 1` to `a, b = 0, 2`. This will provoke a test to fail (namely `test_first_six_terms` in
+`tests/test_fibonacci.py`).
 
-This is the deliberate failure in the demo. Push it to the open demo PR and
-keep the expected values in the tests as they are.
+Push it to the open demo PR and keep the expected values in the tests as they are.
 
 ```bash
 git add src/sequence/__init__.py
@@ -233,10 +231,12 @@ git push
 Check the new run on the PR. A push tests the new commit. The failed run
 still appears under **Actions** as a record of what happened.
 
+Once CI passes again after the Fibonacci fix, merge the `ci` pull request
+into `main` on GitHub.
+
 ## 6. Protecting the main branch
 
-Once the first PR is green, confirm **Files changed** contains the workflow
-and README updates. Merge the PR using GitHub's merge controls.
+We just waited for CI to pass before merging into main. Right now, that’s a choice. GitHub would also let us merge with failing checks or push directly to main. Let’s use a ruleset to require a pull request and passing CI checks for every change to main.
 
 With repository admin access, go to **Settings → Rules → Rulesets** and
 select **New ruleset → New branch ruleset**.
@@ -249,27 +249,10 @@ select **New ruleset → New branch ruleset**.
    for `Development checks`, select the check reported by GitHub Actions,
    then create the ruleset.
 
-GitHub looks for a recent successful run when offering checks to require.
-If the check is missing, verify its exact name on the first PR and get a
-fresh successful run on a PR in this repository. [Creating repository rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) · [Troubleshooting required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+[Creating repository rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) · [Troubleshooting required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
 
-Let's try the rule with a small README change. Start from the updated
-`main`, then add a sentence under **Development** saying that `sequence`
-requires Python 3.13 or newer.
-
-```bash
-git switch main
-git pull --ff-only origin main
-git switch -c document-python-requirement
-# Edit README.md.
-git add README.md
-git commit -m "Document the minimum Python version"
-git push -u origin document-python-requirement
-```
-
-Open a PR from `document-python-requirement` to `main`. Look at the merge
-box while the check is queued or running. GitHub lists the required check
-and blocks merging until it passes. Once green, merge the PR.
+Let's try the rule with a small README change. Now when we open a PR to `main`, GitHub lists the required check
+and blocks merging until it passes. Once green, we can merge the PR.
 
 ## 7. Testing in different environments
 
@@ -338,9 +321,8 @@ jobs:
 ```
 
 `strategy.matrix` expands the testing job into one job per listed version.
-Bracket notation is a compact YAML list. Quoting each version keeps it a
-string. GitHub evaluates `${{ matrix.python-version }}` separately for each
-job. The setup action uses that input to select Python for uv, overriding
+GitHub evaluates `${{ matrix.python-version }}` separately for each
+job, and the setup action uses that input to select Python for uv, overriding
 the default from `.python-version`. `fail-fast: false` lets the other test
 jobs finish if one fails.
 
@@ -385,102 +367,12 @@ git commit -m "Exercise the test suite on Linux, macOS, and Windows"
 git push
 ```
 
-Wait for the six test jobs and **Code quality** to pass on the same PR.
-Return to **Settings → Rules → Rulesets** and edit `Protect main`. Add
-**Code quality** and the six new test checks from GitHub Actions using the
-exact names shown on the PR. Remove **Development checks** in the same
-edit and save. This changes the rule for all PRs targeting `main`, so finish
-the migration before opening other PRs. Return to the matrix PR, confirm
-the new required checks are green, then merge it. Future job renames or
-matrix changes may require another ruleset update.
+Once the new checks pass, edit `Protect main` under **Settings → Rules → Rulesets**.
+Replace **Development checks** with **Code quality** and the six **Tests (…)**
+checks shown on the PR. Save the ruleset, then merge the PR once GitHub shows
+all required checks have passed.
 
-## 8. Continuous deployment of documentation
-
-The CI workflow already builds the Sphinx site on PRs. Let's add a second
-workflow to publish it after a change reaches `main`.
-
-On GitHub, go to **Settings → Pages**, then under **Build and deployment**
-set **Source** to **GitHub Actions**. Use a practice repository with Pages
-available on your plan. Set up the workflow below in your checkout.
-
-```bash
-git switch main
-git pull --ff-only origin main
-git switch -c deploy-documentation
-```
-
-Create `.github/workflows/docs.yml`:
-
-```yaml
-name: Deploy documentation
-on:
-  push:
-    branches:
-      - main
-permissions: {}
-jobs:
-  build:
-    name: Build site
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.4.2
-      - name: Install the project
-        run: uv sync --locked
-      - name: Build the documentation
-        run: uv run --locked sphinx-build -b html docs docs/_build/html
-      - name: Upload the site
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs/_build/html
-  deploy:
-    name: Publish site
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-```
-
-Under `push`, the branch filter selects commits pushed to `main`, including
-merges. The build job packages the generated HTML as a Pages **artifact**,
-a bundle of files attached to the workflow run. `needs: build` makes the
-deploy job wait for a successful build, and the deploy action reads that
-artifact from the run.
-
-Only the build job reads the source. Only the deploy job gets `pages: write`
-to publish the site and `id-token: write` to request the short-lived token
-Pages uses to verify the deployment. `environment` records the deployment
-under `github-pages`. The deploy step's `id` lets the environment link use
-the `page_url` output. [Custom GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Upload Pages artifact](https://github.com/actions/upload-pages-artifact/releases) · [Deploy Pages](https://github.com/actions/deploy-pages/releases)
-
-```bash
-git add .github/workflows/docs.yml
-git commit -m "Publish Sphinx documentation to GitHub Pages"
-git push -u origin deploy-documentation
-```
-
-1. Open a PR from `deploy-documentation` to `main`. In **Checks**, find
-   **Build the documentation** inside **Code quality**. The PR runs CI and
-   the deployment workflow runs after the merge.
-2. Merge once the required checks pass. In **Actions → Deploy
-   documentation**, open the run for the merge. Check the build and
-   publish jobs and find the Pages artifact on the run summary.
-3. Open the deployment URL from the run or **Settings → Pages**. Check
-   that the home page, API reference and worked example load.
-
-## More resources
+## 8. More resources
 
 - [GitHub Actions documentation](https://docs.github.com/en/actions)
 - [GitHub Actions workflow syntax](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions)

@@ -89,7 +89,7 @@ general-purpose automation platform.
 | Job | A collection of steps |
 | Runner | The machine executing a job |
 | Step | An individual operation within a job |
-| Action | A reusable operation that a step can invoke |
+| Action | A pre-written task that can be used as a step in a workflow. |
 
 ## Live demo
 
