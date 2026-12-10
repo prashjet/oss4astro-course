@@ -248,15 +248,7 @@ mirror one another.
 - Give individual modules clear responsibilities.
 - Define a clear and documented public API.
 - Distinguish public from internal functionality.
+- **Avoid unnecessary complexity:** don't introduce unwarranted structure
 
 Your package structure should reflect the nature and
 complexity of your software.
-
-**Avoid unnecessary complexity.**
-
-## More resources
-
-- [Python tutorial: Modules](https://docs.python.org/3/tutorial/modules.html)
-- [The Python import system](https://docs.python.org/3/reference/import.html)
-- [Python Packaging User Guide: src layout vs flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
-- [PEP 8: Public and internal interfaces](https://peps.python.org/pep-0008/#public-and-internal-interfaces)

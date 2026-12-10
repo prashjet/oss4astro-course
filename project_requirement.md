@@ -106,3 +106,14 @@ your documentation, without needing you to explain missing steps.
   - automated checks that your documentation builds successfully,
 - tests running on multiple supported Python versions and/or operating systems,
 - a protected `main` branch, requiring successful CI checks before merging pull requests
+
+## Package Design
+
+- Organise your source code into logically coherent modules.
+- Give individual modules clear responsibilities.
+- Define a clear and documented public API.
+- Distinguish public from internal functionality.
+- **Avoid unnecessary complexity:** don't introduce unwarranted structure
+
+Your package structure should reflect the nature and
+complexity of your software.
