@@ -258,4 +258,5 @@ complexity of your software.
   - + sign-up for presentations (20 mins = 15 + 5 Q's)
   - + final details for project submission
 - 18/01: Presentations 1 (4 slots)
-- 25/01: Presentations 2 (4 slots), final submission of all projects
+- 25/01: Presentations 2 (4 slots)
+- 31/01: Final project submission

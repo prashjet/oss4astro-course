@@ -1,31 +1,44 @@
-
 # Project Requirements
 
-A list of requirements your software package will be graded against, to be updated as
-the course progresses.
+The project will be assessed based on your GitHub repository (60%) and a final presentation (40%). The repository assessment will be graded across the following 6 categories, with 10 points per category:
 
-Any point which is explicitly optional will be marked with a (*). All other points are
-required however you are free to choose alternative tools if you prefer. In that case, I
-will ask you to briefly explain your choice of tooling.
+| Assessment category | Points |
+|---|---:|
+| Git, development workflow and continuous integration | 10 |
+| Environment management and reproducibility | 10 |
+| Documentation and usability | 10 |
+| Testing | 10 |
+| Code quality and package design | 10 |
+| Publishing and sharing research software | 10 |
+| **Total** | **60** |
 
-Two weeks before the project submission, each item in the list will be allocated a
-number of points. For certain points, I will ask you to provide evidence e.g. a
-reference to a relevant pull request. These points will contribute 60% of your final
-grade, with the final 40% coming from the project presentation.
+The requirements listed below will guide the assessment. Marks will be awarded taking into account both the fulfilment of the requirements and the quality of their implementation.
+
+Any point marked (*) is optional - you can obtain full marks without fulfilling these. All other points are required, however you are free to choose alternative tools if you prefer. In that case, please explain your choice of tooling when submitting your project.
+
+**Final Submission**: submit a copy of this Project Requirements page to Moodle before the submission deadline (31/01/27), with the following additions:
+- a link to the *GitHub release* corresponding to your final submission at the top of the form,
+- for each of the requirements listed below, indicate whether they are:
+  - [x] fulfilled
+  - [~] paritally fulfilled
+  - [ ] not fulfilled
+- briefly explain any partially fulfilled or unfulfilled requirements. You do not need to provide a written explanation for every fulfilled requirement,
+- provide links to relevant evidence where helpful.
+
+Your repository will be assessed as submitted at the deadline, so please ensure that your final release, documentation and any relevant links are accessible.
 
 ## git & GitHub
 
 - use Git & GitHub for version control,
 - use PR (pull requests) for every new feature, bug fix etc
-  - do not merge directly to main!
-  - keep individual PRs *well-scoped* i.e. as small as possible to implement a single
-    useful modification...
+  - do not commit or push directly to main
+  - keep individual PRs *well-scoped* i.e. as small as possible to implement a single useful modification...
 - collaborate at least once via GitHub issues & PRs:
   - pick a partner in the class,
-  - raise an issue in your repository describing some change you would like to make
-    (keep it simple!)
+  - raise an issue in your repository describing some change you would like to make (keep it simple!)
   - invite a colleague from this class to address the issue,
   - to do this: fork your partner's repo, make the change, raise a PR
+  - provide a link to the relevant issue and pull request
 
 ## Python environments and dependencies
 
@@ -47,16 +60,6 @@ Requirements:
 - **Documentation:** Provide README instructions explaining how to install and use the
   package, and how to recreate the development environment.
 
-We recommend using [`uv`](https://docs.astral.sh/uv/) for dependency and environment
-management. For a new project, `uv init --lib` provides a suitable starting structure.
-
-Equivalent tools and workflows are acceptable, provided they satisfy the requirements
-above.
-
-**Verification:** Another student should be able to clone your repository, install your
-package in a fresh Python environment, and import and use its functionality by following
-your README.
-
 ## Documentation
 
 - **README:** Explain what the package does, how to install it, and how to get a first
@@ -70,12 +73,6 @@ your README.
   publishing a release; for now, build and inspect the site locally.
 - **Worked example:** Include a complete example with the imports, accessible data if
   needed, expected output, and an explanation of the result.
-
-Keep documentation sources and their dependencies in the repository; generated HTML can
-be rebuilt from them. Sphinx is the demonstrated tool, but equivalent tools are welcome.
-
-**Verification:** Another student should be able to complete a small task using only
-your documentation, without needing you to explain missing steps.
 
 ## Testing
 
@@ -115,5 +112,14 @@ your documentation, without needing you to explain missing steps.
 - Distinguish public from internal functionality.
 - **Avoid unnecessary complexity:** don't introduce unwarranted structure
 
-Your package structure should reflect the nature and
-complexity of your software.
+Your package structure should reflect the nature and complexity of your software.
+
+## Publishing and sharing your software
+
+- **Documentation deployment**: Publish your documentation online and automate its deployment using GitHub Actions.
+- **Release**: Create a versioned GitHub release with release notes.
+- **Citation**: Provide a `CITATION.cff` file containing appropriate citation metadata.
+- **Licensing**: Include an appropriate open-source licence.
+- **Contribution guidelines**: Explain how others can contribute to your project, either in the `README` or in a separate `CONTRIBUTING.md` file.
+- (*) Archive a release using Zenodo and obtain a DOI.
+- (*) Publish your package on PyPI.
