@@ -254,9 +254,8 @@ complexity of your software.
 ## Next steps
 
 - Today: upload your repository to the course README
-- 04/01: Publishing and citing a release
+- 11/01: Publishing and citing a release & Community building
   - + sign-up for presentations (20 mins = 15 + 5 Q's)
   - + final details for project submission
-- 11/01: Community building: discussion
 - 18/01: Presentations 1 (4 slots)
 - 25/01: Presentations 2 (4 slots), final submission of all projects
