@@ -18,8 +18,6 @@ As a software project grows:
 A well-designed package structure helps both
 developers and users navigate the software.
 
-**Software organisation is a design decision.**
-
 ## Anatomy of a Python project
 
 ![Project structure](figs/project_structure.png){width=460px}
@@ -252,3 +250,13 @@ mirror one another.
 
 Your package structure should reflect the nature and
 complexity of your software.
+
+## Next steps
+
+- Today: upload your repository to the course README
+- 04/01: Publishing and citing a release
+  - + sign-up for presentations
+  - + final list of project requirements + grading sheet
+- 11/01: Community building: discussion
+- 18/01: Presentations 1 (4 slots)
+- 25/01: Presentations 2 (4 slots)

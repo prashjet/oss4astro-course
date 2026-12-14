@@ -145,8 +145,6 @@ Edit `src/sequence/__init__.py` so that it retains its package docstring and inc
 
 ```python
 from .generation import even, fibonacci, geometric
-
-__all__ = ["even", "fibonacci", "geometric"]
 ```
 
 This is **re-exporting**: the function objects are defined in one module, but names referring to them are also made available in another namespace.
@@ -161,23 +159,58 @@ print(fibonacci is fib)
 print(fibonacci(6))
 ```
 
-The original import path works again. `__all__` declares the names used by `from sequence import *` and helps communicate our intended public interface. It does not prevent explicit access to other names.
+The original import path works again.
+
+Our current `__init__.py` also allows us to access the functions using a *wildcard import* i.e.
+
+```python
+from sequence import *
+
+print(fibonacci(6))
+```
+
+If you want to control which names are exposed, define an `__all__` variable in the `__init__.py`, e.g.
+
+```python
+from .generation import even, fibonacci, geometric
+
+__all__ = ["even", "geometric"] # exclude fibonacci
+```
+
+The wildcard import `from sequence import *` no longer exposes the `fibonacci` function, however it is still available via
+
+```python
+from sequence import generation
+
+print(generation.fibonacci(6))
+```
+
+Using `__all__` declares the names available via wildcard imports.
+If you want to disallow wildcard imports, you can set `__all__ = []`.
+
+We will reset `__init__.py` with `__all__` containing all three functions,
+
+```python
+from .generation import even, fibonacci, geometric
+
+__all__ = ["even", "fibonacci", "geometric"]
+```
 
 Exit Python and run the tests again. They should now pass.
 
 ## 5. Imports between modules
 
-Inspect the input validation in `geometric` and `fibonacci`. Both reject non-integer values (including booleans) and negative integers. They differ slightly in their exception messages. The `even` function has different behaviour and should remain unchanged.
+Inspect the input validation in `geometric` and `fibonacci`. Both reject non-integer values (including booleans) and negative integers. The `even` function has different behaviour and should remain unchanged.
 
 We could simply extract a helper in `generation.py`. To demonstrate imports between modules, however, create `src/sequence/_validation.py` instead:
 
 ```python
-def _validate_n(n: int, *, punctuation: str = "") -> None:
+def _validate_n(n: int) -> None:
     """Check that n is a non-negative integer, excluding bool."""
     if not isinstance(n, int) or isinstance(n, bool):
-        raise TypeError(f"n must be an integer{punctuation}")
+        raise TypeError("n must be an integer")
     if n < 0:
-        raise ValueError(f"n must be non-negative{punctuation}")
+        raise ValueError("n must be non-negative")
 ```
 
 In `generation.py`, add an import at the top (after the module docstring, if present):
@@ -186,12 +219,8 @@ In `generation.py`, add an import at the top (after the module docstring, if pre
 from ._validation import _validate_n
 ```
 
-Replace only the existing validation blocks in the two functions:
-
-- In `geometric`, use `_validate_n(n, punctuation=".")`.
-- In `fibonacci`, use `_validate_n(n)`.
-
-Leave the remaining function bodies and docstrings unchanged. The punctuation parameter is only needed to preserve the original error messages during this exercise; we might choose to standardise those messages in a separate change.
+Replace the existing validation block in each function with `_validate_n(n)`.
+Leave the remaining function bodies and docstrings unchanged.
 
 We now have:
 
@@ -221,6 +250,8 @@ from sequence._validation import _validate_n
 
 Both work when the module is imported as part of the installed package. The relative form expresses the relationship between the sibling modules; the absolute form spells out the package name.
 
+Both absolute and relative imports are perfectly valid. Recommendation: use absolute imports for external dependencies and when using a package; use relative imports for closely related modules within the same package.
+
 Try both forms, retaining the relative import afterwards. Run the tests again.
 
 ### Public and internal names
@@ -241,9 +272,12 @@ Although the helper remains accessible, the leading underscore indicates that it
 
 For this small library, a single generation module would be sufficient. Nevertheless, let's explore how to introduce another level of organisation.
 
-Rename `generation.py` temporarily to a file outside `src/sequence/`, then create a directory called `generation` inside `src/sequence/`. Move the existing `even` and `geometric` definitions (with their docstrings) into `generation/elementary.py`, and `fibonacci` into `generation/recursive.py`. Here, `recursive` refers to the sequence's recurrence relation, not the implementation using recursion.
+Create a directory `generation/` inside `src/sequence/`. Move the function definitions and their docstrings from `generation.py` into two new modules:
 
-Do not leave both `generation.py` and the `generation/` directory in the package. Remove the temporary copy once the move is complete.
+- `generation/elementary.py`: `even` and `geometric`
+- `generation/recursive.py`: `fibonacci`
+
+Once you have moved the functions, delete the original `generation.py`.
 
 Add a docstring and the following import to both new modules (only `geometric` uses the helper in `elementary.py`):
 
