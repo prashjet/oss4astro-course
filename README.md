@@ -24,8 +24,9 @@ students in astronomy to develop open source software packages for research.
 | 14/12 | Package design: structure, namespaces and public APIs | [link](https://prashjet.github.io/oss4astro-course/present/lectures/08_packaging/slides.html) | [link](https://prashjet.github.io/oss4astro-course/lectures/08_packaging/walkthrough.html) |
 | 11/01 | Publishing and community building | ... | ... |
 
-[Project requirements and assessment checklist](project_requirement.md)
-[Project Presentations](project_presentations.md)
+Details on project submission and final presentations:
+- [Software requirements and assessment checklist](project_requirement.md)
+- [Presentation Guidelines](project_presentations.md)
 
 ## Student Software Packages
 

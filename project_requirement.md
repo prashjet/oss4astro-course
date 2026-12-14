@@ -9,7 +9,7 @@ The project will be assessed based on your GitHub repository (60%) and a final p
 | Documentation and usability | 10 |
 | Testing | 10 |
 | Code quality and package design | 10 |
-| Publishing and sharing research software | 10 |
+| Publishing and community building | 10 |
 | **Total** | **60** |
 
 The requirements listed below will guide the assessment. Marks will be awarded taking into account both the fulfilment of the requirements and the quality of their implementation.
@@ -17,10 +17,10 @@ The requirements listed below will guide the assessment. Marks will be awarded t
 Any point marked (*) is optional - you can obtain full marks without fulfilling these. All other points are required, however you are free to choose alternative tools if you prefer. In that case, please explain your choice of tooling when submitting your project.
 
 **Final Submission**: submit a copy of this Project Requirements page to Moodle before the submission deadline (31/01/27), with the following additions:
-- a link to the *GitHub release* corresponding to your final submission at the top of the form,
+- a link to the *GitHub release* corresponding to your final submission at the top of the document,
 - for each of the requirements listed below, indicate whether they are:
   - [x] fulfilled
-  - [~] paritally fulfilled
+  - [~] partially fulfilled
   - [ ] not fulfilled
 - briefly explain any partially fulfilled or unfulfilled requirements. You do not need to provide a written explanation for every fulfilled requirement,
 - provide links to relevant evidence where helpful.
@@ -114,7 +114,7 @@ Requirements:
 
 Your package structure should reflect the nature and complexity of your software.
 
-## Publishing and sharing your software
+## Publishing and community building
 
 - **Documentation deployment**: Publish your documentation online and automate its deployment using GitHub Actions.
 - **Release**: Create a versioned GitHub release with release notes.
