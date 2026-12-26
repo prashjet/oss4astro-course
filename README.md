@@ -39,6 +39,7 @@ A list of student software packages completed during this course:
 | Shaunak Padhyegurjar      | [ToyPM](https://github.com/Shaunak-PG2001/ToyPM)    |
 | Lena Einramhof            | [CROWStacks](https://github.com/lnnrmhf/CROWStacks)    |
 | Meet Vyas                 | [life-saver-lite](https://github.com/Meet-Vyas-Dev/life-saver-lite)    |
+| Erich Schubert            | [Interferosim](https://github.com/Schuberte60/interferosim)    |
 
 ### 2023
 
